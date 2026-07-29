@@ -118,7 +118,6 @@ Both scripts share the same surrogate model:
 - **Batch diversity:** `iteration1.py` masks a Chebyshev neighborhood around each
   chosen point (`HARD_MASK_RADIUS`); `iteration2.py` applies a local-penalization
   factor (fixed Lipschitz estimate) to discourage near-duplicate selections.
-- **Reproducibility:** fixed `RANDOM_SEED = 42`.
 
 ## Data dictionary
 
@@ -134,7 +133,7 @@ formulation per row:
 
 Notes:
 
-- **Axis naming vs. the manuscript.** The `MP5` column corresponds to the
+- The `MP5` column corresponds to the
   **Mg axis** of the ternary diagram in the manuscript, where it is written as
   "Mg (MP5)" (MP5 = Mg₃(PO₄)₂·5H₂O is the Mg²⁺-contributing precursor).
 
