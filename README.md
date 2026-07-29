@@ -149,10 +149,3 @@ Output files (`data/*_selected.csv`) contain the recommended next batch:
 | `pred_liqN` | Surrogate (GP) predicted `liqN` for the recommended formulation (mmol/g) |
 | `EI`        | Expected Improvement acquisition score for the formulation               |
 
-## Citation
-
-If you use this code, please cite the associated manuscript.
-
-## License
-
-Released under the terms of the [LICENSE](LICENSE) in this repository.
