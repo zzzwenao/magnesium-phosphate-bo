@@ -1,8 +1,7 @@
 # Bayesian Optimization for MP5–H₃PO₄–NaOH Ternary Formulation
 
 Code for the closed-loop, data-driven optimization of magnesium-phosphate
-formulations for intestinal NH₄⁺ (ammonium) sequestration, accompanying the
-manuscript by Liu _et al._ (submitted to _Science Translational Medicine_).
+formulations for intestinal NH₄⁺ (ammonium) sequestration.
 
 The workflow explores the **MP5–H₃PO₄–NaOH** ternary precursor space to identify
 formulations with high NH₄⁺-sequestrating capacity under ionic interference,
