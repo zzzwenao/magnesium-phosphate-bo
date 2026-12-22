@@ -82,17 +82,18 @@ scores all candidate formulations on an integer ternary grid, and greedily
 selects a batch of `BATCH_SIZE` (default 10) formulations to synthesize and
 measure next.
 
-**Expected output.** Each script prints the optimization progress and the top
-recommended formulation, then saves the selected batch to a CSV file. For example:
+**Expected output.** Each script saves ten new formulations in its
+`data/iteration*_selected.csv` file. The `order` column records the selection
+sequence. The first selection in round 1 appears in the log as follows.
 
 ```
-Selected batch saved to ./data/iteration1_selected.csv (10 candidates).
-
-Optimization completed!
-Best predicted target (liqN): 2.5985
-Recommended next experiment: MP5=20.00%, H3PO4=20.00%, NaOH=60.00%)
-Sum check: 100.00%
+Selected 1/10: MP5=24%, H3PO4=20%, NaOH=56% (EI=0.124711)
 ```
+
+In the final console summary, `Recommended next experiment` identifies the
+formulation with the highest registered target, including the training data.
+In round 1 it shows 20/20/60, an initial formulation. Use the selected CSV
+files to identify the new recommendations.
 
 (Typical run time: < 5 s per script.)
 
@@ -120,15 +121,24 @@ Both scripts share the same surrogate model:
 
 ## Data dictionary
 
-Input files (`data/iteration1.csv`, `data/iteration2.csv`) contain one measured
-formulation per row:
+Each input row contains a composition and its round-specific modeling target.
+
+- `data/iteration1.csv` includes only the 12 initial formulations that yielded
+  a precipitate. The target is the sum of the two measured capacities (N + Nᵢ).
+- `data/iteration2.csv` contains all 21 initial formulations and the ten selected
+  in round 1. The target is Nᵢ alone. The nine initial formulations that yielded
+  no precipitate were assigned zero for modeling. These nine zeros are imputed.
+
+N denotes NH₄⁺ sequestration capacity in 10 mM NH₄Cl alone. Nᵢ denotes
+capacity under ionic interference in 10 mM NH₄Cl with 100 mM KCl and 100 mM
+NaCl. Both capacities are expressed in mmol/g.
 
 | Column  | Description                                                                                                      |
 | ------- | ---------------------------------------------------------------------------------------------------------------- |
 | `MP5`   | MP5 (Mg₃(PO₄)₂·5H₂O) content in the precursor, mole fraction (%)                                                 |
 | `H3PO4` | H₃PO₄ content in the precursor, mole fraction (%)                                                                |
 | `NaOH`  | NaOH content in the precursor, mole fraction (%)                                                                 |
-| `liqN`  | NH₄⁺ sequestration capacity (mmol/g), measured under ionic interference (NH₄Cl 10 mM + KCl 100 mM + NaCl 100 mM) |
+| `liqN`  | Modeling target (mmol/g) for the current round, N + Nᵢ in round 1 and Nᵢ in round 2 |
 
 Notes:
 
