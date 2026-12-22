@@ -119,6 +119,12 @@ Both scripts share the same surrogate model:
   chosen point (`HARD_MASK_RADIUS`); `iteration2.py` applies a local-penalization
   factor (fixed Lipschitz estimate) to discourage near-duplicate selections.
 
+For exact reproduction, both scripts use the maximum of `gp.y_train_` as the
+EI reference value. The second script uses this value for `M_fixed` as well.
+With `normalize_y=True` in scikit-learn 1.7.2, the training targets in
+`gp.y_train_` are standardized, while `gp.predict` returns predictions on the
+original response scale.
+
 ## Data dictionary
 
 Each input row contains a composition and its round-specific modeling target.
